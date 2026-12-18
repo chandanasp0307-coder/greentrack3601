@@ -1,0 +1,6 @@
+{
+  "name": "GreenTrack 360",
+  "description": "Smart Tree Plantation, Event Management, Live Map & Carbon Offset Monitoring System",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

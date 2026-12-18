@@ -1,0 +1,272 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --g9: #14532d;
+  --g8: #166534;
+  --g7: #059669;
+  --g6: #047857;
+  --g5: #10b981;
+  --g3: #6ee7b7;
+  --g2: #a7f3d0;
+  --g1: #ecfdf5;
+  --bg: #f3faf5;
+  --bg-alt: #e8f5ec;
+  --card: #ffffff;
+  --tx: #0f2419;
+  --mu: #4b6557;
+  --bd: #d5e6dc;
+  --rd: #dc2626;
+  --am: #d97706;
+  --shadow-card: 0 1px 2px rgba(20, 83, 45, 0.04), 0 8px 24px -10px rgba(20, 83, 45, 0.09);
+  --shadow-elevated: 0 14px 34px -12px rgba(20, 83, 45, 0.16);
+}
+
+.dark {
+  --bg: #07140d;
+  --bg-alt: #0c1e14;
+  --card: #0f2419;
+  --tx: #eaf7ef;
+  --mu: #94b3a1;
+  --bd: #1e3d2b;
+  --g1: #123322;
+  --g2: #194730;
+  --g9: #a7f3d0;
+  --g7: #10b981;
+  --g6: #34d399;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 12px 28px -10px rgba(0, 0, 0, 0.5);
+  --shadow-elevated: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 10% 6%, rgba(167, 243, 208, 0.36) 0%, transparent 40%),
+    radial-gradient(circle at 90% 14%, rgba(5, 150, 105, 0.11) 0%, transparent 36%),
+    radial-gradient(circle at 50% 96%, rgba(20, 83, 45, 0.07) 0%, transparent 46%),
+    url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 120 Q60 95 120 120 T240 120' fill='none' stroke='%23059669' stroke-opacity='0.035' stroke-width='1'/%3E%3Cpath d='M0 180 Q60 155 120 180 T240 180' fill='none' stroke='%2314532d' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+  color: var(--tx);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(circle at 10% 6%, rgba(16, 185, 129, 0.13) 0%, transparent 42%),
+    radial-gradient(circle at 90% 14%, rgba(5, 150, 105, 0.09) 0%, transparent 38%),
+    radial-gradient(circle at 50% 96%, rgba(20, 83, 45, 0.22) 0%, transparent 48%),
+    url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 120 Q60 95 120 120 T240 120' fill='none' stroke='%236ee7b7' stroke-opacity='0.035' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.tabular-nums, .font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible Focus Rings & Smooth Interactive Transitions */
+@layer base {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):hover:not(:disabled),
+  select:hover:not(:disabled),
+  textarea:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--g7) 48%, var(--bd));
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--g7);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--g7) 18%, transparent);
+  }
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--g7);
+  outline-offset: 2px;
+}
+
+/* Elevated SaaS Cards */
+.gt-card {
+  background-color: var(--card);
+  border: 1px solid var(--bd);
+  box-shadow: var(--shadow-card);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease;
+}
+
+.gt-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated);
+  border-color: color-mix(in srgb, var(--g7) 44%, var(--bd));
+}
+
+.gt-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.625rem;
+  padding: 0.375rem;
+  background-color: color-mix(in srgb, var(--g1) 88%, transparent);
+  color: var(--g7);
+  border: 1px solid color-mix(in srgb, var(--g7) 18%, transparent);
+}
+
+.gt-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow: 0 28px 70px -14px rgba(6, 38, 20, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.dark .gt-glass {
+  background: rgba(10, 27, 18, 0.86);
+  border: 1px solid rgba(167, 243, 208, 0.22);
+  box-shadow: 0 28px 70px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(167, 243, 208, 0.12);
+}
+
+/* Subtle nature contour & botanical SVG texture overlays for sections */
+.gt-leaf-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 18c12 10 18 24 14 38-4 14-14 22-14 22s-10-8-14-22c-4-14 2-28 14-38z' fill='none' stroke='%23059669' stroke-opacity='0.075' stroke-width='1.2'/%3E%3Cpath d='M60 22v56' stroke='%23059669' stroke-opacity='0.075' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+.gt-topo-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='80' cy='80' r='68' fill='none' stroke='%2314532d' stroke-opacity='0.05' stroke-width='1'/%3E%3Ccircle cx='80' cy='80' r='44' fill='none' stroke='%23059669' stroke-opacity='0.06' stroke-width='1'/%3E%3Ccircle cx='80' cy='80' r='20' fill='none' stroke='%23059669' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+.gt-section-canopy {
+  background-image:
+    linear-gradient(135deg, rgba(236, 253, 245, 0.78) 0%, rgba(255, 255, 255, 0.92) 100%),
+    url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M70 18c16 14 24 32 18 52-6 18-18 28-18 28s-12-10-18-28c-6-20 2-38 18-52z' fill='none' stroke='%23059669' stroke-opacity='0.065' stroke-width='1.1'/%3E%3C/svg%3E");
+}
+
+.dark .gt-section-canopy {
+  background-image:
+    linear-gradient(135deg, rgba(15, 36, 25, 0.88) 0%, rgba(10, 25, 17, 0.94) 100%),
+    url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M70 18c16 14 24 32 18 52-6 18-18 28-18 28s-12-10-18-28c-6-20 2-38 18-52z' fill='none' stroke='%236ee7b7' stroke-opacity='0.055' stroke-width='1.1'/%3E%3C/svg%3E");
+}
+
+.gt-sidebar-wash {
+  background-image:
+    linear-gradient(180deg, rgba(236, 253, 245, 0.6) 0%, rgba(255, 255, 255, 0.96) 28%, rgba(243, 250, 245, 0.88) 100%),
+    url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 18c12 10 18 24 14 38-4 14-14 22-14 22s-10-8-14-22c-4-14 2-28 14-38z' fill='none' stroke='%23059669' stroke-opacity='0.045' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+.dark .gt-sidebar-wash {
+  background-image:
+    linear-gradient(180deg, rgba(16, 42, 28, 0.94) 0%, rgba(12, 30, 20, 0.97) 35%, rgba(9, 22, 15, 0.98) 100%),
+    url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 18c12 10 18 24 14 38-4 14-14 22-14 22s-10-8-14-22c-4-14 2-28 14-38z' fill='none' stroke='%236ee7b7' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* SaaS Table Header, Row Hover & Optional Compact Table Density */
+table thead th {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mu);
+}
+
+table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--g1) 54%, transparent);
+}
+
+.gt-compact table th,
+.gt-compact table td {
+  padding-top: 0.375rem !important;
+  padding-bottom: 0.375rem !important;
+}
+
+/* Polished Primary & Secondary Interactive Buttons */
+.gt-btn-primary {
+  background-image: linear-gradient(135deg, #14532d 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px -4px rgba(5, 150, 105, 0.45);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease, box-shadow 160ms ease;
+}
+
+.gt-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -6px rgba(5, 150, 105, 0.56);
+}
+
+.gt-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+@keyframes floatLeaf {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(18px, -20px, 0) rotate(14deg);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-10px, 0, 0) rotate(-6deg);
+    opacity: 0.25;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-leaf-float {
+  animation: floatLeaf 9s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-leaf-float,
+  .animate-fade-up,
+  .gt-card,
+  .gt-btn-primary {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  z-index: 1;
+}
+
+@media print {
+  header, aside, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
